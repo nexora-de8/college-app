@@ -1,0 +1,26 @@
+Daftar URL Gambar (Unsplash) — Gas Hiking
+=======================================
+
+Seluruh gambar di index.html dan app.js menggunakan link Unsplash langsung (online).
+Jika ingin menyimpannya secara lokal di folder images/, unduh link berikut:
+
+1. Tenda Eiger Storm 2P / Onboarding 1 / Hero 2 / Album Prau:
+   https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=85
+
+2. Tenda CloudUp 3P Pro / Onboarding 2 / Hero 3 / Album Ranca Upas:
+   https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=900&q=85
+
+3. Hero 1 (Pemandangan Gunung):
+   https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85
+
+4. Carrier Osprey Atmos 65L:
+   https://images.unsplash.com/photo-1622260614153-03223fb72052?auto=format&fit=crop&w=900&q=85
+
+5. Sleeping Bag Ultralight / Album Pangrango:
+   https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=900&q=85
+
+6. Kompor Camping Titanium:
+   https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=900&q=85
+
+7. Headlamp Petzl Actik Core / Onboarding 3 / Album Papandayan:
+   https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=600&q=85

@@ -1,0 +1,319 @@
+:root {
+    --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --safe-top: 54px;
+    --volt: #C8FF3E;
+    --obsidian: #090C0A;
+}
+
+* {
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background:
+        radial-gradient(circle at 18% 12%, rgba(200, 255, 62, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 82% 88%, rgba(16, 185, 129, 0.10) 0%, transparent 50%),
+        #030504;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #F4F4F5;
+    overflow: hidden;
+}
+
+/* Responsive Full-App Container (Desktop, Tablet, Android, iOS) */
+.iphone-frame {
+    width: 100%;
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    background: transparent;
+    padding: 0;
+    position: relative;
+}
+
+.iphone-screen {
+    width: 100%;
+    height: 100dvh;
+    background:
+        radial-gradient(circle at 85% 4%, rgba(200, 255, 62, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 8% 45%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+        #090C0A;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+@media (min-width: 640px) {
+    .iphone-screen {
+        max-width: 100%;
+        border-left: none;
+        border-right: none;
+        box-shadow: none;
+    }
+}
+
+/* Centered floating bottom nav & multi-column grid on desktop */
+@media (min-width: 768px) {
+    #bottomNav {
+        max-width: 560px;
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%);
+        width: 90%;
+    }
+    #homeGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1200px) {
+    #homeGrid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* Glass Surface */
+.glass-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+/* Seamless Glass Header */
+.seamless-header {
+    background: linear-gradient(
+        180deg,
+        rgba(9, 12, 10, 0.88) 0%,
+        rgba(9, 12, 10, 0.55) 65%,
+        rgba(9, 12, 10, 0) 100%
+    );
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: none;
+    transition: background 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+/* Floating Glass Pill Search Bar */
+.glass-search-pill {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.glass-search-pill:focus-within {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(200, 255, 62, 0.55);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 0 3px rgba(200, 255, 62, 0.14);
+}
+
+/* Volt Shimmer Button */
+.volt-btn {
+    background: #C8FF3E;
+    color: #090C0A;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(200, 255, 62, 0.24);
+}
+.volt-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: skewX(-20deg);
+    animation: shimmer 3.2s infinite;
+}
+@keyframes shimmer {
+    0% { left: -100%; }
+    30%, 100% { left: 160%; }
+}
+
+/* App Viewport */
+.app-viewport {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    overflow: hidden;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Haptic Press */
+.press {
+    transition: transform 0.2s var(--spring), opacity 0.2s ease, border-color 0.2s ease;
+}
+.press:active { transform: scale(0.95); }
+
+/* Screen Views */
+.app-view {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(14px) scale(0.985);
+    transition: opacity 0.32s var(--spring), transform 0.38s var(--spring);
+    z-index: 10;
+}
+.app-view.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+    z-index: 20;
+}
+
+/* Standard Nav Bar */
+.ios-navbar {
+    height: 48px;
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    padding: 0 16px;
+    flex-shrink: 0;
+}
+
+/* Smooth Sliders */
+.slider-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.58s var(--spring);
+    touch-action: pan-y;
+}
+.slider-dot {
+    height: 5px;
+    width: 5px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.28);
+    transition: width 0.32s var(--spring), background-color 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+}
+.slider-dot.active {
+    width: 22px;
+    background: #C8FF3E;
+    box-shadow: 0 0 10px rgba(200, 255, 62, 0.55);
+}
+
+/* Onboarding Track */
+.onboarding-track {
+    display: flex;
+    width: 300%;
+    height: 100%;
+    transition: transform 0.55s var(--spring);
+    touch-action: pan-y;
+}
+.onboarding-slide {
+    width: 33.3333%;
+    height: 100%;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 0 20px;
+}
+.onb-dot {
+    height: 6px;
+    width: 6px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.22);
+    transition: width 0.35s var(--spring), background-color 0.3s ease;
+    cursor: pointer;
+}
+.onb-dot.active {
+    width: 26px;
+    background: #C8FF3E;
+    box-shadow: 0 0 12px rgba(200, 255, 62, 0.5);
+}
+
+/* Bottom Sheet */
+.sheet-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.68);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+    z-index: 60;
+}
+.sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+
+.bottom-sheet {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    max-height: 92%;
+    background: rgba(16, 20, 18, 0.96);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 34px 34px 0 0;
+    transform: translateY(105%);
+    transition: transform 0.44s var(--spring);
+    z-index: 65;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.7);
+}
+.bottom-sheet.open { transform: translateY(0); }
+
+/* Toast */
+.toast {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-18px) scale(0.92);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.34s var(--bounce);
+    z-index: 75;
+}
+.toast.show { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
+
+/* Success Checkmark */
+.checkmark-circle { stroke-dasharray: 220; stroke-dashoffset: 220; animation: drawStroke 0.6s var(--spring) 0.1s forwards; }
+.checkmark-check { stroke-dasharray: 60; stroke-dashoffset: 60; animation: drawStroke 0.42s var(--spring) 0.52s forwards; }
+@keyframes drawStroke { to { stroke-dashoffset: 0; } }
+
+/* Confetti */
+@keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(520px) rotate(680deg); opacity: 0; }
+}
+.confetti-piece {
+    position: absolute;
+    width: 8px; height: 8px;
+    border-radius: 2px;
+    animation: confettiFall 2.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    pointer-events: none;
+}
+
+/* Typing Dots */
+@keyframes typingBounce {
+    0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
+    40% { transform: translateY(-4px); opacity: 1; }
+}
+.typing-dot { width: 6px; height: 6px; border-radius: 50%; background: #C8FF3E; animation: typingBounce 1.2s infinite ease-in-out; }
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+/* Member Card Foil Shine */
+.member-card {
+    background:
+        radial-gradient(circle at 88% 12%, rgba(200, 255, 62, 0.22) 0%, transparent 45%),
+        linear-gradient(135deg, #161d19 0%, #0d120f 65%, #111913 100%);
+    border: 1px solid rgba(200, 255, 62, 0.26);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}

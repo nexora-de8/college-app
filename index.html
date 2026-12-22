@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gas Hiking — Midnight Obsidian Edition</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk (Display) & Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- File CSS Terpisah -->
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#090C0A',
+                        surface: '#121714',
+                        volt: '#C8FF3E',
+                        'volt-dim': '#A6DB2A',
+                        glass: 'rgba(255, 255, 255, 0.06)',
+                        'glass-border': 'rgba(255, 255, 255, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Hidden File Inputs -->
+    <input type="file" id="profilePhotoInput" accept="image/*" class="hidden" onchange="handleProfilePhotoUpload(event)">
+    <input type="file" id="albumPhotoInput" accept="image/*" class="hidden" onchange="handleAlbumPhotoUpload(event)">
+
+    <!-- Desktop Ambient Badge -->
+    <div class="desktop-badge fixed top-6 left-8 text-white/60 text-xs tracking-wide hidden lg:flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-volt animate-pulse shadow-[0_0_10px_#C8FF3E]"></span>
+        <span><strong class="text-white font-display font-semibold">GAS HIKING</strong> • Midnight Obsidian × Electric Volt</span>
+    </div>
+
+    <!-- Responsive Full-App Container -->
+    <div class="iphone-frame">
+        <div class="iphone-screen">
+            <main class="app-viewport">
+
+                <!-- Toast Notification -->
+                <div id="toast" class="toast glass-card border-volt/30 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 whitespace-nowrap">
+                    <span class="w-2 h-2 rounded-full bg-volt"></span>
+                    <span id="toastText">Berhasil</span>
+                </div>
+
+                <!-- 1. ONBOARDING -->
+                <section id="view-onboarding" class="app-view active">
+                    <div class="h-12 px-5 flex items-center justify-between shrink-0">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-xl bg-surface border border-volt/35 flex items-center justify-center shadow-[0_0_16px_rgba(200,255,62,0.18)]">
+                                <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 25L13.5 8L18.5 16.5L22 12L28 25H4Z" stroke="#C8FF3E" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+                                    <path d="M12.5 25L16 18.5L19.5 25" stroke="#C8FF3E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+                                    <path d="M21 7.5L23 9.5L27 5.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <span class="font-display font-bold text-white text-[15px] tracking-wide">GAS <span class="text-volt">HIKING</span></span>
+                        </div>
+                        <button type="button" onclick="navigateTo('auth')" class="press glass-card px-3.5 py-1.5 rounded-full text-white/70 text-[11px] font-semibold">
+                            Lewati
+                        </button>
+                    </div>
+
+                    <div id="onboardingArea" class="flex-1 overflow-hidden relative cursor-grab active:cursor-grabbing pt-1">
+                        <div id="onboardingTrack" class="onboarding-track">
+                            <!-- Slide 1 -->
+                            <div class="onboarding-slide">
+                                <div class="h-[62%] w-full rounded-[32px] overflow-hidden relative border border-white/10 shadow-2xl">
+                                    <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=85" class="w-full h-full object-cover" alt="Camping">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+                                    <div class="absolute bottom-5 left-5 right-5">
+                                        <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-obsidian bg-volt px-3 py-1 rounded-full mb-2.5">
+                                            01 · NEXT-GEN RENTAL
+                                        </span>
+                                        <h1 class="font-display text-[28px] font-bold text-white leading-[1.08] tracking-tight">Gas Terus<br>Menuju Puncak.</h1>
+                                    </div>
+                                </div>
+                                <p class="text-[13px] text-white/60 mt-5 leading-relaxed px-1">Sewa tenda ultralight, carrier premium, dan perlengkapan hiking terbaik langsung dari Toko GasHiking terverifikasi.</p>
+                            </div>
+
+                            <!-- Slide 2 -->
+                            <div class="onboarding-slide">
+                                <div class="h-[62%] w-full rounded-[32px] overflow-hidden relative border border-white/10 shadow-2xl">
+                                    <img src="https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=900&q=85" class="w-full h-full object-cover" alt="Tenda">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+                                    <div class="absolute bottom-5 left-5 right-5">
+                                        <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-obsidian bg-volt px-3 py-1 rounded-full mb-2.5">
+                                            02 · DIRECT ADMIN
+                                        </span>
+                                        <h1 class="font-display text-[28px] font-bold text-white leading-[1.08] tracking-tight">Chat Langsung<br>Real-Time.</h1>
+                                    </div>
+                                </div>
+                                <p class="text-[13px] text-white/60 mt-5 leading-relaxed px-1">Tanyakan stok tanggal pendakian, cek kondisi waterproof, hingga koordinasi antar-jemput langsung dengan Admin GasHiking.</p>
+                            </div>
+
+                            <!-- Slide 3 -->
+                            <div class="onboarding-slide">
+                                <div class="h-[62%] w-full rounded-[32px] overflow-hidden relative border border-white/10 shadow-2xl">
+                                    <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=900&q=85" class="w-full h-full object-cover" alt="Album History">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+                                    <div class="absolute bottom-5 left-5 right-5">
+                                        <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-obsidian bg-volt px-3 py-1 rounded-full mb-2.5">
+                                            03 · EXPEDITION ALBUM
+                                        </span>
+                                        <h1 class="font-display text-[28px] font-bold text-white leading-[1.08] tracking-tight">Arsipkan Setiap<br>Jejak Pendakian.</h1>
+                                    </div>
+                                </div>
+                                <p class="text-[13px] text-white/60 mt-5 leading-relaxed px-1">Setiap sewa tersimpan rapi bersama Album Foto perjalananmu. Sewa ulang gear favorit hanya dengan satu sentuhan.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pt-2 pb-10 flex items-center justify-between shrink-0">
+                        <div class="flex items-center gap-2">
+                            <div class="onb-dot active" onclick="goToSlide(0)"></div>
+                            <div class="onb-dot" onclick="goToSlide(1)"></div>
+                            <div class="onb-dot" onclick="goToSlide(2)"></div>
+                        </div>
+                        <button type="button" onclick="nextSlide()" class="volt-btn press font-display font-bold text-sm px-6 py-3.5 rounded-2xl flex items-center gap-2">
+                            <span id="onbNextText">Lanjut</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[2.5]"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- 2. LOGIN & DAFTAR -->
+                <section id="view-auth" class="app-view">
+                    <div class="ios-navbar seamless-header">
+                        <button type="button" onclick="navigateTo('onboarding')" class="press w-9 h-9 rounded-xl glass-card flex items-center justify-center text-white">
+                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </button>
+                        <div class="flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 25L13.5 8L18.5 16.5L22 12L28 25H4Z" stroke="#C8FF3E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+                                <path d="M12.5 25L16 18.5L19.5 25" stroke="#C8FF3E" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+                                <path d="M21 7.5L23 9.5L27 5.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span class="font-display font-bold text-white text-sm tracking-wide">GAS <span class="text-volt">HIKING</span></span>
+                        </div>
+                        <div class="w-9"></div>
+                    </div>
+
+                    <div class="flex-1 overflow-y-auto no-scrollbar px-6 pt-6 pb-10">
+                        <h2 id="authTitle" class="font-display text-3xl font-bold text-white tracking-tight">Selamat Datang</h2>
+                        <p id="authSubtitle" class="text-xs text-white/55 mt-1.5 mb-6">Masukkan email dan kata sandi untuk mulai menyewa gear.</p>
+
+                        <div class="relative glass-card p-1 rounded-2xl flex mb-6">
+                            <div id="authSegment" class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-volt rounded-xl transition-transform duration-300 ease-out"></div>
+                            <button type="button" onclick="switchAuthMode('login')" id="segLogin" class="relative z-10 w-1/2 py-2.5 text-xs font-bold text-obsidian transition-colors">Masuk</button>
+                            <button type="button" onclick="switchAuthMode('register')" id="segRegister" class="relative z-10 w-1/2 py-2.5 text-xs font-semibold text-white/70 transition-colors">Daftar Baru</button>
+                        </div>
+
+                        <form id="authForm" onsubmit="submitAuth(event)" class="space-y-3.5">
+                            <div id="wrapFullName" class="hidden">
+                                <label class="block text-[10px] font-bold text-white/50 uppercase tracking-wider mb-1.5 ml-1">Nama Lengkap</label>
+                                <div class="relative">
+                                    <i data-lucide="user" class="w-4 h-4 text-white/40 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                                    <input type="text" id="inputName" placeholder="Contoh: Budi Santoso" class="w-full pl-11 pr-4 py-3.5 rounded-2xl glass-card text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-volt/60">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-bold text-white/50 uppercase tracking-wider mb-1.5 ml-1">Email</label>
+                                <div class="relative">
+                                    <i data-lucide="mail" class="w-4 h-4 text-white/40 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                                    <input type="email" id="inputEmail" placeholder="Contoh: nama@email.com" required class="w-full pl-11 pr-4 py-3.5 rounded-2xl glass-card text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-volt/60">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-bold text-white/50 uppercase tracking-wider mb-1.5 ml-1">Kata Sandi</label>
+                                <div class="relative">
+                                    <i data-lucide="lock" class="w-4 h-4 text-white/40 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                                    <input type="password" id="inputPassword" placeholder="Masukkan kata sandi" required class="w-full pl-11 pr-11 py-3.5 rounded-2xl glass-card text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-volt/60">
+                                    <button type="button" onclick="togglePassword()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-white/45 p-1">
+                                        <i data-lucide="eye" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button type="submit" id="authSubmitBtn" class="volt-btn press w-full mt-4 font-display font-bold py-4 rounded-2xl flex items-center justify-center gap-2 text-sm">
+                                <span id="authBtnText">Masuk Sekarang</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 stroke-[2.5]"></i>
+                            </button>
+                        </form>
+
+                        <div class="flex items-center gap-3 my-6">
+                            <div class="h-px bg-white/10 flex-1"></div>
+                            <span class="text-[10px] font-semibold text-white/40 uppercase tracking-widest">Akses Cepat</span>
+                            <div class="h-px bg-white/10 flex-1"></div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="button" onclick="quickSocialLogin('Apple')" class="press glass-card text-white py-3.5 rounded-2xl text-xs font-semibold flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>
+                                Apple ID
+                            </button>
+                            <button type="button" onclick="quickSocialLogin('Google')" class="press glass-card text-white py-3.5 rounded-2xl text-xs font-semibold flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5.04c1.94 0 3.51.68 4.75 1.81l3.52-3.52C18.14 1.34 15.32 0 12 0 7.31 0 3.26 2.69 1.28 6.61l4.11 3.19C6.38 6.95 8.97 5.04 12 5.04z"/><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58l3.87 3c2.26-2.09 3.55-5.17 3.55-8.82z"/><path fill="#FBBC05" d="M5.39 14.2c-.25-.74-.39-1.53-.39-2.2s.14-1.46.39-2.2L1.28 6.61C.47 8.23 0 10.06 0 12s.47 3.77 1.28 5.39l4.11-3.19z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.87-3c-1.08.72-2.45 1.16-4.06 1.16-3.03 0-5.62-1.91-6.61-4.76l-4.11 3.19C3.26 21.31 7.31 24 12 24z"/></svg>
+                                Google
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. HOME SCREEN -->
+                <section id="view-home" class="app-view">
+                    <div class="sticky top-0 z-30 seamless-header px-5 pt-2 pb-4 flex items-center justify-between shrink-0">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-surface border border-volt/35 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 25L13.5 8L18.5 16.5L22 12L28 25H4Z" stroke="#C8FF3E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+                                    <path d="M12.5 25L16 18.5L19.5 25" stroke="#C8FF3E" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+                                    <path d="M21 7.5L23 9.5L27 5.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-[9px] font-bold tracking-[0.16em] text-volt uppercase flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-volt animate-pulse"></span> GAS HIKING · BANDUNG
+                                </p>
+                                <h2 id="homeGreetingName" class="font-display text-[17px] font-bold text-white leading-tight tracking-tight">Raka Pratama</h2>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="openNotifications()" class="press w-9 h-9 rounded-full glass-card flex items-center justify-center text-white relative">
+                                <i data-lucide="bell" class="w-4 h-4"></i>
+                                <span class="w-1.5 h-1.5 rounded-full bg-volt absolute top-2 right-2.5"></span>
+                            </button>
+                            <button type="button" onclick="navigateTo('chat-list')" class="press w-9 h-9 rounded-full glass-card flex items-center justify-center text-white">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            </button>
+                            <button type="button" onclick="navigateTo('cart')" class="press w-9 h-9 rounded-full glass-card flex items-center justify-center text-volt relative border-volt/25">
+                                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                                <span id="headerCartBadge" class="hidden absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-volt text-obsidian text-[10px] font-extrabold flex items-center justify-center">0</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 overflow-y-auto no-scrollbar pb-28 pt-3.5">
+                        <!-- Slider 1: Hero Banner -->
+                        <div class="px-5 mb-5">
+                            <div id="heroSliderContainer" class="relative h-[186px] rounded-[30px] overflow-hidden border border-white/15 shadow-2xl cursor-grab active:cursor-grabbing">
+                                <div id="heroSliderTrack" class="slider-track"></div>
+                                <div id="heroDots" class="absolute bottom-3.5 right-4 flex items-center gap-1.5 z-20"></div>
+                            </div>
+                        </div>
+
+                        <!-- Category Pills -->
+                        <div class="mb-5">
+                            <div id="categoryPills" class="flex gap-2 overflow-x-auto no-scrollbar px-5 py-0.5"></div>
+                        </div>
+
+                        <!-- Slider 2: Drop Terpopuler -->
+                        <div class="px-5 mb-3 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-display text-[13px] font-bold uppercase tracking-[0.14em] text-white/90">Drop Terpopuler</h3>
+                                <span id="featuredCounter" class="text-[10px] font-bold text-volt bg-volt/10 px-2 py-0.5 rounded-full">1/4</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="prevFeatured()" class="press w-7 h-7 rounded-full glass-card flex items-center justify-center text-white/80 hover:text-volt">
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                </button>
+                                <button type="button" onclick="nextFeatured()" class="press w-7 h-7 rounded-full glass-card flex items-center justify-center text-white/80 hover:text-volt">
+                                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="px-5 mb-3">
+                            <div id="featuredSliderContainer" class="relative h-[220px] rounded-[30px] overflow-hidden border border-white/15 cursor-grab active:cursor-grabbing">
+                                <div id="featuredSliderTrack" class="slider-track"></div>
+                            </div>
+                            <div id="featuredDotsBar" class="flex items-center justify-center gap-1.5 mt-2.5"></div>
+                        </div>
+
+                        <!-- Katalog Pilihan -->
+                        <div class="px-5 mt-5 mb-3 flex items-center justify-between">
+                            <h3 class="font-display text-[13px] font-bold uppercase tracking-[0.14em] text-white/90">Katalog Pilihan</h3>
+                            <span id="catalogCount" class="text-[11px] font-medium text-white/45">6 gear</span>
+                        </div>
+                        <div id="homeGrid" class="px-5 grid grid-cols-2 gap-3.5"></div>
+
+                        <!-- Paket Expedition -->
+                        <div class="mt-7">
+                            <div class="px-5 mb-3 flex items-center justify-between">
+                                <h3 class="font-display text-[13px] font-bold uppercase tracking-[0.14em] text-white/90">Paket Expedition</h3>
+                                <span class="text-[11px] text-volt font-semibold">Hemat 30%</span>
+                            </div>
+                            <div class="flex gap-3 overflow-x-auto no-scrollbar px-5 pb-2">
+                                <div onclick="addItemById(1,1,2)" class="press shrink-0 w-44 h-52 rounded-[26px] overflow-hidden relative border border-white/12 cursor-pointer">
+                                    <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=500&q=80" class="w-full h-full object-cover" alt="Solo Summit Kit">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+                                    <div class="absolute bottom-3.5 left-3.5 right-3.5">
+                                        <p class="font-display font-bold text-white text-sm leading-tight">Solo Summit Kit</p>
+                                        <p class="font-display font-bold text-volt text-xs mt-1">Rp 95.000<span class="text-white/50 text-[10px] font-sans">/2hr</span></p>
+                                    </div>
+                                </div>
+                                <div onclick="addItemById(6,1,2)" class="press shrink-0 w-44 h-52 rounded-[26px] overflow-hidden relative border border-white/12 cursor-pointer">
+                                    <img src="https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=500&q=80" class="w-full h-full object-cover" alt="Weekend Glamping">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+                                    <div class="absolute bottom-3.5 left-3.5 right-3.5">
+                                        <p class="font-display font-bold text-white text-sm leading-tight">Weekend Glamping</p>
+                                        <p class="font-display font-bold text-volt text-xs mt-1">Rp 145.000<span class="text-white/50 text-[10px] font-sans">/2hr</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. EXPLORE SCREEN -->
+                <section id="view-explore" class="app-view">
+                    <div class="sticky top-0 z-30 seamless-header px-5 pt-2 pb-4 shrink-0 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h2 class="font-display text-2xl font-bold text-white tracking-tight">Jelajah Gear</h2>
+                            <button type="button" onclick="navigateTo('cart')" class="press relative w-10 h-10 rounded-full glass-card border-volt/30 flex items-center justify-center text-volt shadow-[0_6px_20px_rgba(0,0,0,0.28)]">
+                                <i data-lucide="shopping-bag" class="w-[18px] h-[18px]"></i>
+                                <span id="exploreCartBadge" class="hidden absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-volt text-obsidian text-[10px] font-extrabold flex items-center justify-center">0</span>
+                            </button>
+                        </div>
+                        <div class="glass-search-pill relative rounded-full">
+                            <i data-lucide="search" class="w-4 h-4 text-white/45 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input type="text" id="exploreSearchInput" oninput="renderExplore()" placeholder="Cari tenda, carrier, headlamp..."
+                                   class="w-full pl-11 pr-4 py-3 rounded-full bg-transparent text-white text-xs placeholder:text-white/40 focus:outline-none">
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <div id="exploreCategoryPills" class="flex gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1"></div>
+                            <select id="exploreSortSelect" onchange="renderExplore()" class="glass-card rounded-full px-3 py-1.5 text-[10.5px] font-bold text-volt bg-obsidian focus:outline-none shrink-0">
+                                <option value="popular">Terpopuler</option>
+                                <option value="price-asc">Termurah</option>
+                                <option value="rating">Rating Tertinggi</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="exploreList" class="flex-1 overflow-y-auto no-scrollbar px-5 pt-1 pb-28 space-y-3"></div>
+                </section>
+
+                <!-- 5. CHAT LIST -->
+                <section id="view-chat-list" class="app-view">
+                    <div class="sticky top-0 z-30 seamless-header px-5 pt-2 pb-4 shrink-0">
+                        <div class="flex items-center gap-3">
+                            <button type="button" onclick="navigateTo('home')" class="press w-9 h-9 rounded-full glass-card flex items-center justify-center text-white">
+                                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                            </button>
+                            <div>
+                                <h2 class="font-display text-xl font-bold text-white tracking-tight">Chat Admin GasHiking</h2>
+                                <p class="text-[11px] text-white/50">Tanya ketersediaan & kondisi alat langsung di toko</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="chatListContainer" class="flex-1 overflow-y-auto no-scrollbar px-5 pt-4 pb-28 space-y-2.5"></div>
+                </section>
+
+                <!-- 6. CHAT ROOM -->
+                <section id="view-chat-room" class="app-view">
+                    <div class="h-14 seamless-header px-4 flex items-center gap-3 shrink-0">
+                        <button type="button" onclick="navigateTo('chat-list')" class="press w-9 h-9 rounded-full glass-card flex items-center justify-center text-white">
+                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </button>
+                        <div class="w-9 h-9 rounded-full bg-volt text-obsidian font-display font-bold text-xs flex items-center justify-center shrink-0" id="chatRoomAvatar">GH</div>
+                        <div class="flex-1 min-w-0">
+                            <h3 id="chatRoomName" class="font-display text-sm font-bold text-white truncate leading-none">Admin GasHiking</h3>
+                            <p class="text-[10px] text-volt font-semibold mt-1 flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-volt"></span> Online · Balas cepat
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="chatMessages" class="flex-1 overflow-y-auto no-scrollbar px-4 py-4 space-y-3"></div>
+
+                    <div class="bg-obsidian/95 border-t border-white/10 px-4 pt-2.5 pb-8 shrink-0">
+                        <div class="flex gap-2 overflow-x-auto no-scrollbar mb-2.5">
+                            <button type="button" onclick="sendChatMsg('Tanya ketersediaan tenda')" class="press shrink-0 px-3 py-1.5 rounded-full glass-card text-volt text-[11px] font-semibold">Tanya ketersediaan tenda</button>
+                            <button type="button" onclick="sendChatMsg('Jadwal ambil barang')" class="press shrink-0 px-3 py-1.5 rounded-full glass-card text-volt text-[11px] font-semibold">Jadwal ambil barang</button>
+                            <button type="button" onclick="sendChatMsg('Deposit & KTP')" class="press shrink-0 px-3 py-1.5 rounded-full glass-card text-volt text-[11px] font-semibold">Deposit & KTP</button>
+                        </div>
+                        <form onsubmit="handleChatSubmit(event)" class="flex items-center gap-2">
+                            <input type="text" id="chatInput" placeholder="Tulis pesan..." class="flex-1 px-4 py-2.5 rounded-full glass-card text-white text-xs placeholder:text-white/35 focus:outline-none focus:border-volt/50">
+                            <button type="submit" class="press w-10 h-10 rounded-full bg-volt text-obsidian flex items-center justify-center shrink-0">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- 7. ALBUM HISTORY -->
+                <section id="view-history" class="app-view">
+                    <div class="sticky top-0 z-30 seamless-header px-5 pt-2 pb-4 shrink-0">
+                        <h2 class="font-display text-2xl font-bold text-white tracking-tight mb-3">Album History</h2>
+                        <div class="glass-card p-1 rounded-2xl flex">
+                            <button type="button" onclick="switchHistoryTab('album')" id="tabAlbum" class="w-1/2 py-2 rounded-xl text-xs font-bold bg-volt text-obsidian transition-all">Album Foto</button>
+                            <button type="button" onclick="switchHistoryTab('orders')" id="tabOrders" class="w-1/2 py-2 rounded-xl text-xs font-semibold text-white/60 transition-all">Riwayat Sewa</button>
+                        </div>
+                    </div>
+                    <div id="historyContent" class="flex-1 overflow-y-auto no-scrollbar px-5 pt-4 pb-28"></div>
+                </section>
+
+                <!-- 8. CART -->
+                <section id="view-cart" class="app-view">
+                    <div class="ios-navbar seamless-header">
+                        <button type="button" onclick="navigateTo('home')" class="press w-9 h-9 rounded-full glass-card flex items-center justify-center text-white">
+                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </button>
+                        <h2 class="font-display text-[16px] font-bold text-white text-center">Keranjang</h2>
+                        <span id="cartCountChip" class="text-[10px] font-bold text-obsidian bg-volt px-2 py-0.5 rounded-full justify-self-end">0</span>
+                    </div>
+                    <div id="cartBody" class="flex-1 overflow-y-auto no-scrollbar px-5 pt-4 pb-10"></div>
+                </section>
+
+                <!-- 9. CHECKOUT -->
+                <section id="view-checkout" class="app-view">
+                    <div class="ios-navbar seamless-header">
+                        <button type="button" onclick="navigateTo('cart')" class="press w-9 h-9 rounded-full glass-card flex items-center justify-center text-white">
+                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </button>
+                        <h2 class="font-display text-[16px] font-bold text-white text-center">Pembayaran</h2>
+                        <div class="w-9"></div>
+                    </div>
+
+                    <div class="flex-1 overflow-y-auto no-scrollbar px-5 pt-4 pb-10 space-y-5">
+                        <div>
+                            <h3 class="text-[10px] font-bold text-white/45 uppercase tracking-widest mb-2.5">Metode Pengambilan</h3>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button type="button" onclick="setDelivery('store')" id="delivStore" class="press p-3.5 rounded-2xl border border-volt bg-volt/10 text-left">
+                                    <i data-lucide="store" class="w-5 h-5 text-volt mb-1.5"></i>
+                                    <p class="text-xs font-bold text-white">Ambil di Toko</p>
+                                    <p class="text-[10px] text-volt mt-0.5">Gratis · Toko GasHiking</p>
+                                </button>
+                                <button type="button" onclick="setDelivery('courier')" id="delivCourier" class="press p-3.5 rounded-2xl glass-card text-left">
+                                    <i data-lucide="truck" class="w-5 h-5 text-white/50 mb-1.5"></i>
+                                    <p class="text-xs font-bold text-white">Antar Kurir</p>
+                                    <p class="text-[10px] text-white/50 mt-0.5">+Rp 20.000</p>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-[10px] font-bold text-white/45 uppercase tracking-widest mb-2.5">Pilih Pembayaran</h3>
+                            <div class="space-y-2.5">
+                                <div onclick="setPayment('QRIS Instant')" data-pay="QRIS Instant" class="pay-card press p-3.5 rounded-2xl glass-card border-volt flex items-center justify-between cursor-pointer">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-volt/15 text-volt flex items-center justify-center"><i data-lucide="qr-code" class="w-5 h-5"></i></div>
+                                        <div><p class="text-xs font-bold text-white">QRIS Instant</p><p class="text-[10px] text-white/50">Bebas biaya admin</p></div>
+                                    </div>
+                                    <div class="pay-radio w-5 h-5 rounded-full border-2 border-volt flex items-center justify-center"><div class="w-2.5 h-2.5 rounded-full bg-volt"></div></div>
+                                </div>
+                                <div onclick="setPayment('Virtual Account')" data-pay="Virtual Account" class="pay-card press p-3.5 rounded-2xl glass-card flex items-center justify-between cursor-pointer">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-white/10 text-white flex items-center justify-center"><i data-lucide="landmark" class="w-5 h-5"></i></div>
+                                        <div><p class="text-xs font-bold text-white">Virtual Account</p><p class="text-[10px] text-white/50">BCA, Mandiri, BNI</p></div>
+                                    </div>
+                                    <div class="pay-radio w-5 h-5 rounded-full border-2 border-white/25 flex items-center justify-center"></div>
+                                </div>
+                                <div onclick="setPayment('E-Wallet')" data-pay="E-Wallet" class="pay-card press p-3.5 rounded-2xl glass-card flex items-center justify-between cursor-pointer">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-white/10 text-white flex items-center justify-center"><i data-lucide="wallet" class="w-5 h-5"></i></div>
+                                        <div><p class="text-xs font-bold text-white">GoPay / OVO / Dana</p><p class="text-[10px] text-white/50">Otomatis terverifikasi</p></div>
+                                    </div>
+                                    <div class="pay-radio w-5 h-5 rounded-full border-2 border-white/25 flex items-center justify-center"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-3xl p-4 space-y-2 text-xs">
+                            <div class="flex justify-between text-white/60"><span>Subtotal Sewa</span><span id="chkSubtotal" class="font-semibold text-white">Rp 0</span></div>
+                            <div class="flex justify-between text-white/60"><span>Deposit (Refund)</span><span class="font-semibold text-white">Rp 10.000</span></div>
+                            <div class="flex justify-between text-white/60"><span>Pengiriman</span><span id="chkDelivery" class="font-semibold text-white">Gratis</span></div>
+                            <div class="flex justify-between text-volt" id="chkDiscountRow"><span>Diskon Promo</span><span id="chkDiscount" class="font-bold">-Rp 0</span></div>
+                            <div class="h-px bg-white/10 my-1"></div>
+                            <div class="flex justify-between text-base font-display font-bold text-white"><span>Total</span><span id="chkTotal" class="text-volt">Rp 0</span></div>
+                        </div>
+
+                        <button type="button" onclick="navigateTo('pay-confirm')" class="volt-btn press w-full font-display font-bold py-4 rounded-2xl flex items-center justify-center gap-2 text-sm">
+                            <span>Bayar Sekarang</span>
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- 10. PAYMENT CONFIRM -->
+                <section id="view-pay-confirm" class="app-view">
+                    <div class="ios-navbar seamless-header">
+                        <button type="button" onclick="navigateTo('checkout')" class="press w-9 h-9 rounded-full glass-card flex items-center justify-center text-white">
+                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </button>
+                        <h2 class="font-display text-[16px] font-bold text-white text-center">Selesaikan Bayar</h2>
+                        <div class="w-9"></div>
+                    </div>
+
+                    <div class="flex-1 overflow-y-auto no-scrollbar px-5 pt-6 pb-10 flex flex-col items-center text-center">
+                        <span class="px-3 py-1 rounded-full glass-card border-volt/30 text-volt text-[10px] font-bold uppercase tracking-widest mb-2">Menunggu Pembayaran</span>
+                        <div class="flex items-center gap-1.5 text-xs text-white/65 mb-2">
+                            <i data-lucide="clock" class="w-3.5 h-3.5 text-volt"></i>
+                            <span>Batas waktu: <strong id="payTimer" class="text-volt font-display">14:59</strong></span>
+                        </div>
+                        <h3 id="payConfirmTotal" class="font-display text-4xl font-bold text-white tracking-tight">Rp 0</h3>
+                        <p id="payConfirmMethod" class="text-xs text-white/50 mt-1">Scan QRIS atau salin Virtual Account</p>
+
+                        <div class="w-full glass-card rounded-[30px] p-6 my-5 flex flex-col items-center">
+                            <div class="w-44 h-44 rounded-2xl bg-white p-3 flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(200,255,62,0.18)]">
+                                <i data-lucide="qr-code" class="w-full h-full text-obsidian"></i>
+                            </div>
+                            <p class="text-[10px] text-white/50 uppercase tracking-wider">Virtual Account Gas Hiking</p>
+                            <div class="flex items-center gap-2 mt-1.5">
+                                <span class="font-display text-base font-bold text-white tracking-wider">8801 0812 9904 221</span>
+                                <button type="button" onclick="copyVA()" class="press px-2.5 py-1 rounded-lg bg-volt/20 text-volt text-[10px] font-bold">Salin</button>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="completePayment()" class="volt-btn press w-full font-display font-bold py-4 rounded-2xl flex items-center justify-center gap-2 text-sm">
+                            <span>Saya Sudah Bayar</span>
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- 11. ORDER SUCCESS -->
+                <section id="view-success" class="app-view items-center justify-center px-6 text-center overflow-hidden">
+                    <div id="confettiBox" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+                    <div class="relative z-10 w-full flex flex-col items-center">
+                        <div class="w-24 h-24 rounded-full bg-volt/10 flex items-center justify-center mb-5 shadow-[0_0_50px_rgba(200,255,62,0.28)]">
+                            <svg class="w-20 h-20" viewBox="0 0 80 80" fill="none">
+                                <circle cx="40" cy="40" r="34" stroke="rgba(200,255,62,0.35)" stroke-width="4" class="checkmark-circle"/>
+                                <path d="M25 41L35.5 51.5L56 30" stroke="#C8FF3E" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" class="checkmark-check"/>
+                            </svg>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-volt/15 text-volt text-[10px] font-bold uppercase tracking-widest mb-2">Terverifikasi</span>
+                        <h2 class="font-display text-3xl font-bold text-white">Siap Gas Hiking!</h2>
+                        <p class="text-xs text-white/55 mt-1.5 max-w-[260px]">Struk digital tersimpan otomatis di Album History.</p>
+
+                        <div class="w-full glass-card rounded-3xl p-4 mt-5 text-left space-y-2 text-xs">
+                            <div class="flex justify-between"><span class="text-white/50">Order ID</span><span id="sucOrderId" class="font-display font-bold text-white">#GH-10294</span></div>
+                            <div class="flex justify-between"><span class="text-white/50">Metode</span><span id="sucPayment" class="font-semibold text-white">QRIS Instant</span></div>
+                            <div class="flex justify-between"><span class="text-white/50">Total Dibayar</span><span id="sucTotal" class="font-display font-bold text-volt">Rp 0</span></div>
+                        </div>
+
+                        <div class="w-full grid grid-cols-2 gap-2.5 mt-5">
+                            <button type="button" onclick="openChatRoom('Admin GasHiking')" class="press glass-card text-volt font-bold py-3 rounded-2xl text-xs flex items-center justify-center gap-1.5">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i> Chat Admin
+                            </button>
+                            <button type="button" onclick="showToast('Struk digital diunduh!')" class="press glass-card text-white font-bold py-3 rounded-2xl text-xs flex items-center justify-center gap-1.5">
+                                <i data-lucide="download" class="w-4 h-4"></i> Unduh Struk
+                            </button>
+                        </div>
+
+                        <button type="button" onclick="navigateTo('history'); switchHistoryTab('orders')" class="volt-btn press w-full font-display font-bold py-3.5 rounded-2xl text-sm mt-3">Buka Album History</button>
+                        <button type="button" onclick="navigateTo('home')" class="press w-full py-3 text-white/60 font-semibold text-xs mt-1">Kembali ke Beranda</button>
+                    </div>
+                </section>
+
+                <!-- 12. PROFILE -->
+                <section id="view-profile" class="app-view">
+                    <div class="sticky top-0 z-30 seamless-header px-5 pt-2 pb-4 flex items-center justify-between shrink-0">
+                        <h2 class="font-display text-2xl font-bold text-white tracking-tight">Profil</h2>
+                        <button type="button" onclick="openEditProfileSheet()" class="press glass-card px-3 py-1.5 rounded-full text-volt text-[11px] font-bold flex items-center gap-1.5">
+                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit Profil
+                        </button>
+                    </div>
+
+                    <div class="flex-1 overflow-y-auto no-scrollbar px-5 pt-4 pb-28 space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div onclick="document.getElementById('profilePhotoInput').click()" class="press relative w-20 h-20 rounded-[26px] cursor-pointer shrink-0 group">
+                                <div id="profileAvatarBox" class="w-full h-full rounded-[26px] bg-volt text-obsidian font-display font-bold text-2xl flex items-center justify-center overflow-hidden border-2 border-volt/50 shadow-[0_0_24px_rgba(200,255,62,0.22)]">
+                                    RP
+                                </div>
+                                <div class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-obsidian border border-volt text-volt flex items-center justify-center shadow-lg">
+                                    <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                                </div>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <h3 id="profileDisplayName" class="font-display font-bold text-white text-xl truncate">Raka Pratama</h3>
+                                    <i data-lucide="badge-check" class="w-4 h-4 text-volt shrink-0"></i>
+                                </div>
+                                <p id="profileDisplayBio" class="text-[11.5px] text-white/55 truncate mt-0.5">Weekend hiker · Bandung, ID</p>
+                                <button type="button" onclick="document.getElementById('profilePhotoInput').click()" class="mt-2 px-3 py-1 rounded-full glass-card text-volt text-[10px] font-bold">
+                                    Ganti Foto Profil
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="member-card rounded-[28px] p-5 relative overflow-hidden">
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="flex items-center gap-2">
+                                    <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none">
+                                        <path d="M4 25L13.5 8L18.5 16.5L22 12L28 25H4Z" stroke="#C8FF3E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+                                        <path d="M12.5 25L16 18.5L19.5 25" stroke="#C8FF3E" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+                                    </svg>
+                                    <span class="font-display text-xs font-bold tracking-widest text-white">GAS HIKING <span class="text-volt">EXPLORER</span></span>
+                                </div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-volt/15 border border-volt/35 text-volt text-[9px] font-bold uppercase tracking-wider flex items-center gap-1">
+                                    <i data-lucide="shield-check" class="w-3 h-3"></i> KTP Verified
+                                </span>
+                            </div>
+                            <div class="flex items-end justify-between">
+                                <div>
+                                    <p class="text-[9.5px] text-white/45 uppercase tracking-widest">Member ID</p>
+                                    <p class="font-display text-sm font-bold text-white tracking-wider mt-0.5">GH · 2026 · 0849</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-[9.5px] text-white/45 uppercase tracking-widest">Tier</p>
+                                    <p class="font-display text-sm font-bold text-volt">Alpine Pro</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2.5 text-center">
+                            <div class="glass-card rounded-2xl p-3">
+                                <p class="font-display text-lg font-bold text-volt">12</p>
+                                <p class="text-[10px] text-white/50">Total Trip</p>
+                            </div>
+                            <div class="glass-card rounded-2xl p-3">
+                                <p class="font-display text-lg font-bold text-white">28</p>
+                                <p class="text-[10px] text-white/50">Gear Disewa</p>
+                            </div>
+                            <div class="glass-card rounded-2xl p-3">
+                                <p class="font-display text-lg font-bold text-volt">1.450</p>
+                                <p class="text-[10px] text-white/50">Poin Reward</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-3xl overflow-hidden divide-y divide-white/[0.08] text-sm">
+                            <button type="button" onclick="navigateTo('history')" class="w-full p-4 flex items-center justify-between text-left">
+                                <span class="flex items-center gap-3 text-white font-medium"><i data-lucide="images" class="w-4 h-4 text-volt"></i> Album History</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-white/40"></i>
+                            </button>
+                            <button type="button" onclick="navigateTo('chat-list')" class="w-full p-4 flex items-center justify-between text-left">
+                                <span class="flex items-center gap-3 text-white font-medium"><i data-lucide="message-circle" class="w-4 h-4 text-volt"></i> Chat Admin GasHiking</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-white/40"></i>
+                            </button>
+                            <button type="button" onclick="showToast('BCA VA & QRIS tersimpan')" class="w-full p-4 flex items-center justify-between text-left">
+                                <span class="flex items-center gap-3 text-white font-medium"><i data-lucide="credit-card" class="w-4 h-4 text-volt"></i> Metode Pembayaran Tersimpan</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-white/40"></i>
+                            </button>
+                            <button type="button" onclick="showToast('Support Gas Hiking aktif 24/7')" class="w-full p-4 flex items-center justify-between text-left">
+                                <span class="flex items-center gap-3 text-white font-medium"><i data-lucide="headphones" class="w-4 h-4 text-volt"></i> Bantuan 24/7</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-white/40"></i>
+                            </button>
+                        </div>
+
+                        <button type="button" onclick="navigateTo('auth')" class="press w-full glass-card border-red-500/30 text-red-400 font-bold py-3.5 rounded-2xl flex items-center justify-center gap-2 text-sm">
+                            <i data-lucide="log-out" class="w-4 h-4"></i> Keluar Akun
+                        </button>
+                    </div>
+                </section>
+
+                <!-- BOTTOM SHEET -->
+                <div id="sheetBackdrop" class="sheet-backdrop" onclick="closeSheet()"></div>
+                <div id="bottomSheet" class="bottom-sheet">
+                    <div class="w-10 h-1 bg-white/25 rounded-full mx-auto mt-3 mb-2 shrink-0"></div>
+                    <div id="sheetBody" class="overflow-y-auto no-scrollbar px-5 pb-4"></div>
+                    <div id="sheetFooter" class="px-5 py-4 border-t border-white/10 shrink-0"></div>
+                </div>
+
+                <!-- FLOATING BOTTOM NAV -->
+                <nav id="bottomNav" class="hidden absolute bottom-5 left-4 right-4 z-50 bg-[#121714]/85 backdrop-blur-2xl border border-white/12 shadow-[0_16px_40px_rgba(0,0,0,0.65)] rounded-full p-1.5">
+                    <div class="grid grid-cols-4 items-center text-center">
+                        <button type="button" onclick="navigateTo('home')" data-nav="home" class="nav-btn press py-2 rounded-full flex flex-col items-center gap-0.5 text-volt">
+                            <i data-lucide="home" class="w-[18px] h-[18px]"></i>
+                            <span class="text-[9.5px] font-bold">Beranda</span>
+                        </button>
+                        <button type="button" onclick="navigateTo('explore')" data-nav="explore" class="nav-btn press py-2 rounded-full flex flex-col items-center gap-0.5 text-white/45">
+                            <i data-lucide="compass" class="w-[18px] h-[18px]"></i>
+                            <span class="text-[9.5px] font-semibold">Jelajah</span>
+                        </button>
+                        <button type="button" onclick="navigateTo('history')" data-nav="history" class="nav-btn press py-2 rounded-full flex flex-col items-center gap-0.5 text-white/45">
+                            <i data-lucide="images" class="w-[18px] h-[18px]"></i>
+                            <span class="text-[9.5px] font-semibold">Album</span>
+                        </button>
+                        <button type="button" onclick="navigateTo('profile')" data-nav="profile" class="nav-btn press py-2 rounded-full flex flex-col items-center gap-0.5 text-white/45">
+                            <i data-lucide="user" class="w-[18px] h-[18px]"></i>
+                            <span class="text-[9.5px] font-semibold">Profil</span>
+                        </button>
+                    </div>
+                </nav>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- File JavaScript Terpisah -->
+    <script src="app.js"></script>
+</body>
+</html>
